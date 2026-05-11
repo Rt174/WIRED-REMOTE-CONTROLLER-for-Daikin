@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือแอร์ Daikin BRC1E63 / BRC1E73</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #00b4d8;
+    --accent2: #0096c7;
+    --orange: #f78166;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --purple: #bc8cff;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── TOP BAR ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,17,23,.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 20px; height: 56px;
+  }
+  .logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    color: var(--accent);
+    letter-spacing: .05em;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--text-muted); }
+  .search-wrap {
+    flex: 1; max-width: 380px; position: relative;
+  }
+  #search {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px 6px 34px;
+    color: var(--text);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  #search:focus { border-color: var(--accent); }
+  #search::placeholder { color: var(--text-muted); }
+  .search-icon {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); font-size: 14px; pointer-events: none;
+  }
+  .badge {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2px 8px;
+    font-size: 11px; color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    white-space: nowrap;
+  }
+  .menu-toggle {
+    display: none; background: none; border: none;
+    color: var(--text); font-size: 20px; cursor: pointer;
+    padding: 4px 8px; margin-left: auto;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    margin-top: 56px;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* ── SIDEBAR ── */
+  nav {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    position: fixed;
+    top: 56px; left: 0; bottom: 0;
+    overflow-y: auto;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 16px 0 40px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    transition: transform .3s;
+  }
+  nav::-webkit-scrollbar { width: 4px; }
+  nav::-webkit-scrollbar-track { background: transparent; }
+  nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .nav-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text-muted);
+    padding: 12px 20px 4px;
+  }
+  nav a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    border-left: 2px solid transparent;
+    transition: all .15s;
+  }
+  nav a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+  nav a.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(0,180,216,.08);
+  }
+  nav a .nav-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--text-muted);
+    min-width: 22px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 900px;
+    padding: 40px 48px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0a1628 0%, #0d2137 50%, #0a1a2e 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 40px 36px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(0,180,216,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(0,180,216,.15);
+    border: 1px solid rgba(0,180,216,.3);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: .08em;
+    padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 28px; font-weight: 700; line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .chip strong { color: var(--text); }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 56px; }
+  .section-anchor { position: relative; top: -80px; }
+
+  h2 {
+    font-size: 20px; font-weight: 700;
+    color: var(--text);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .h2-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    background: var(--accent);
+    color: #000;
+    padding: 2px 7px; border-radius: 4px;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--accent);
+    margin: 28px 0 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  h3::before { content: '▶'; font-size: 10px; }
+
+  h4 {
+    font-size: 13px; font-weight: 700;
+    color: var(--orange);
+    margin: 20px 0 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  h4::before { content: '◆'; font-size: 9px; }
+
+  p { margin-bottom: 12px; color: var(--text); }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 8px; padding: 12px 16px;
+    margin: 14px 0; font-size: 13.5px;
+    display: flex; gap: 10px; align-items: flex-start;
+    border: 1px solid;
+  }
+  .callout-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+  .callout.warn {
+    background: rgba(215,153,33,.08);
+    border-color: rgba(215,153,33,.3);
+    color: #e3b341;
+  }
+  .callout.info {
+    background: rgba(0,180,216,.08);
+    border-color: rgba(0,180,216,.3);
+    color: #79c0ff;
+  }
+  .callout.success {
+    background: rgba(63,185,80,.08);
+    border-color: rgba(63,185,80,.3);
+    color: #56d364;
+  }
+  .callout.danger {
+    background: rgba(247,129,102,.08);
+    border-color: rgba(247,129,102,.3);
+    color: #ffa198;
+  }
+  .callout p { color: inherit; margin: 0; }
+
+  /* ── STEP LIST ── */
+  .steps { list-style: none; margin: 12px 0; }
+  .steps li {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 14px; margin-bottom: 4px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color .2s;
+  }
+  .steps li:hover { border-color: rgba(0,180,216,.4); }
+  .step-num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    background: var(--accent); color: #000;
+    border-radius: 50%;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .step-text { font-size: 14px; padding-top: 3px; }
+
+  /* ── TABLES ── */
+  .tbl-wrap { overflow-x: auto; margin: 12px 0 20px; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--bg3); }
+  thead th {
+    padding: 10px 14px; text-align: left;
+    font-weight: 700; font-size: 12px;
+    color: var(--text-muted); letter-spacing: .03em;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr { transition: background .1s; }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  tbody tr:hover { background: rgba(0,180,216,.05); }
+  tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(48,54,61,.6);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    background: rgba(0,180,216,.1);
+    color: var(--accent);
+    padding: 2px 6px; border-radius: 4px;
+    white-space: nowrap;
+  }
+  .default-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 600;
+    color: var(--yellow);
+  }
+
+  /* ── MODE CARDS ── */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .mode-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    transition: border-color .2s, transform .15s;
+  }
+  .mode-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .mode-emoji { font-size: 28px; margin-bottom: 8px; display: block; }
+  .mode-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .mode-name span { color: var(--text-muted); font-weight: 400; font-size: 13px; }
+  .mode-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+  .mode-note { font-size: 12px; color: var(--yellow); background: rgba(215,153,33,.1); border-radius: 4px; padding: 4px 8px; }
+
+  /* ── BUTTON GRID ── */
+  .btn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 8px; margin: 12px 0; }
+  .btn-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 14px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .btn-num {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 4px; font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-info .btn-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .btn-info .btn-desc { font-size: 12px; color: var(--text-muted); }
+
+  /* ── THERMISTOR TABLE ── */
+  .th-row td:first-child { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--purple); font-weight: 600; }
+
+  /* ── SEARCH HIGHLIGHT ── */
+  mark { background: rgba(215,153,33,.3); color: var(--yellow); border-radius: 2px; padding: 0 1px; }
+
+  /* ── SEARCH NO RESULT ── */
+  #no-results { display: none; text-align: center; padding: 40px; color: var(--text-muted); }
+
+  /* ── BACK TO TOP ── */
+  #btt {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 40px; height: 40px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 50%; color: var(--text-muted);
+    font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .2s, transform .2s;
+    pointer-events: none;
+  }
+  #btt.show { opacity: 1; pointer-events: auto; }
+  #btt:hover { background: var(--bg2); color: var(--text); transform: translateY(-2px); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav {
+      transform: translateX(-100%);
+      z-index: 90;
+    }
+    nav.open { transform: translateX(0); }
+    main { margin-left: 0; padding: 24px 20px 60px; }
+    .menu-toggle { display: block; }
+    .hero h1 { font-size: 22px; }
+    .mode-grid { grid-template-columns: 1fr; }
+    .badge { display: none; }
+  }
+
+  /* ── OVERLAY ── */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.6); z-index: 85;
+  }
+  .overlay.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header>
+  <div class="logo">DAIKIN <span>/ BRC1E63·73</span></div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input id="search" type="search" placeholder="ค้นหาในคู่มือ...">
+  </div>
+  <div class="badge">v2.0 · 2025</div>
+  <button class="menu-toggle" onclick="toggleNav()">☰</button>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleNav()"></div>
+
+<div class="layout">
+
+<!-- SIDEBAR NAV -->
+<nav id="sidebar">
+  <div class="nav-label">เนื้อหา</div>
+  <a href="#s0"><span class="nav-num">—</span> ภาพรวม</a>
+  <a href="#s1"><span class="nav-num">01</span> ทำความรู้จักรีโมท</a>
+  <a href="#s2"><span class="nav-num">02</span> การใช้งานพื้นฐาน</a>
+  <a href="#s3"><span class="nav-num">03</span> โหมดการทำงาน</a>
+  <a href="#s4"><span class="nav-num">04</span> เมนูหลัก</a>
+  <a href="#s5"><span class="nav-num">05</span> ประหยัดพลังงาน</a>
+  <a href="#s6"><span class="nav-num">06</span> ตั้งโปรแกรมเวลา</a>
+  <div class="nav-label">สำหรับช่าง</div>
+  <a href="#s7"><span class="nav-num">07</span> วิธีเข้า Service Settings</a>
+  <a href="#s8"><span class="nav-num">08</span> Field Settings ชุด 10-14</a>
+  <a href="#s9"><span class="nav-num">09</span> Field Settings รีโมท</a>
+  <a href="#s10"><span class="nav-num">10</span> ค่า Factory Default</a>
+  <a href="#s11"><span class="nav-num">11</span> แก้ปัญหา</a>
+  <a href="#s12"><span class="nav-num">12</span> Quick Reference</a>
+</nav>
+
+<!-- MAIN -->
+<main id="main-content">
+
+  <!-- HERO -->
+  <div id="s0" class="hero">
+    <div class="hero-tag">📖 TECHNICAL MANUAL</div>
+    <h1>คู่มือแอร์ Daikin<br><span>BRC1E63 & BRC1E73</span></h1>
+    <p>สำหรับช่างเทคนิคและผู้ดูแลระบบ — ครอบคลุมการใช้งาน, Field Settings และการแก้ปัญหา</p>
+    <div class="hero-chips">
+      <div class="chip"><strong>ระบบ:</strong> VRV / SkyAir</div>
+      <div class="chip"><strong>รีโมท:</strong> BRC1E63 · BRC1E73</div>
+      <div class="chip"><strong>ภาษา:</strong> ภาษาไทย</div>
+      <div class="chip"><strong>อ้างอิง:</strong> Daikin NA Field Settings Guide</div>
+    </div>
+  </div>
+
+  <!-- S1: ทำความรู้จักรีโมท -->
+  <div class="section" id="s1">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">01</span> ทำความรู้จักกับรีโมทคอนโทรล BRC1E63</h2>
+    <p>รีโมทคอนโทรล BRC1E63 เป็นแบบมีสาย (Wired) ใช้ควบคุมระบบแอร์ Daikin VRV และ SkyAir มีหน้าจอ LCD พร้อมแบ็คไลท์ และปุ่มควบคุมครบครัน</p>
+
+
+    <h3>ภาพรวมรีโมทคอนโทรล BRC1E63</h3>
+    <div style="display:flex;gap:24px;align-items:flex-start;margin:16px 0 24px;flex-wrap:wrap;">
+      <div style="flex:0 0 auto;max-width:360px;width:100%;">
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--purple));border-radius:12px 12px 0 0;"></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:.08em;margin-bottom:10px;text-transform:uppercase;">BRC1E63 — Button Layout</div>
+          <img src="data:image/png;base64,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"
+               alt="Daikin BRC1E63 Remote Control Button Location"
+               style="width:100%;border-radius:8px;display:block;filter:brightness(.95) contrast(1.05);">
+        </div>
+      </div>
+      <div style="flex:1;min-width:220px;">
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;height:100%;box-sizing:border-box;">
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;">คำอธิบายตำแหน่ง</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">1</span><span>Mode Selector — เลือกโหมด Cool/Heat/Fan/Auto/Dry</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">2</span><span>Airflow Setting — ปรับลมและทิศทางเป่า</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">3</span><span>Menu/Enter — เข้าเมนูหลัก / ยืนยัน</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">4</span><span>Up ▲ — เพิ่มอุณหภูมิ / เลื่อนขึ้น</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">5</span><span>Down ▼ — ลดอุณหภูมิ / เลื่อนลง</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">6</span><span>Right ► — เลื่อนขวา / หน้าถัดไป</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">7</span><span>Left ◄ — เลื่อนซ้าย / หน้าก่อนหน้า</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);background:rgba(247,129,102,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">8</span><span><strong>ON/OFF</strong> — เปิด/ปิดระบบแอร์</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--green);background:rgba(63,185,80,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">9</span><span>ไฟสถานะ 🟢 ติด=ทำงาน / กระพริบ=Error</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">10</span><span>Cancel — ย้อนกลับ / กดค้าง 4 วิ = Service Settings</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:rgba(0,180,216,.12);padding:2px 6px;border-radius:4px;flex-shrink:0;min-width:20px;text-align:center;">11</span><span>LCD — แบ็คไลท์ติด ~30 วินาทีหลังกดปุ่ม</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>ตำแหน่งปุ่มและหน้าที่ (ตาราง)</h3>
+    <div class="btn-grid">
+      <div class="btn-card"><div class="btn-num">1</div><div class="btn-info"><div class="btn-name">Mode Selector</div><div class="btn-desc">วนเปลี่ยนโหมด: Cool / Heat / Fan / Auto / Dry</div></div></div>
+      <div class="btn-card"><div class="btn-num">2</div><div class="btn-info"><div class="btn-name">ปุ่มปรับลม/ทิศทาง</div><div class="btn-desc">เปิดหน้าจอปรับความเร็วลมและทิศทางเป่า</div></div></div>
+      <div class="btn-card"><div class="btn-num">3</div><div class="btn-info"><div class="btn-name">Menu / Enter</div><div class="btn-desc">เปิดเมนูหลัก หรือยืนยันการตั้งค่า</div></div></div>
+      <div class="btn-card"><div class="btn-num">4</div><div class="btn-info"><div class="btn-name">ปุ่มขึ้น ▲</div><div class="btn-desc">เพิ่มอุณหภูมิ / เลื่อนเมนูขึ้น</div></div></div>
+      <div class="btn-card"><div class="btn-num">5</div><div class="btn-info"><div class="btn-name">ปุ่มลง ▼</div><div class="btn-desc">ลดอุณหภูมิ / เลื่อนเมนูลง</div></div></div>
+      <div class="btn-card"><div class="btn-num">6</div><div class="btn-info"><div class="btn-name">ปุ่มขวา ►</div><div class="btn-desc">เลื่อนเมนูขวา / หน้าถัดไป</div></div></div>
+      <div class="btn-card"><div class="btn-num">7</div><div class="btn-info"><div class="btn-name">ปุ่มซ้าย ◄</div><div class="btn-desc">เลื่อนเมนูซ้าย / หน้าก่อนหน้า</div></div></div>
+      <div class="btn-card"><div class="btn-num">8</div><div class="btn-info"><div class="btn-name">ON / OFF</div><div class="btn-desc">กดเพื่อเปิดหรือปิดระบบแอร์</div></div></div>
+      <div class="btn-card"><div class="btn-num">9</div><div class="btn-info"><div class="btn-name">ไฟสถานะ 🟢</div><div class="btn-desc">ติด = ทำงาน / กระพริบ = มี Error</div></div></div>
+      <div class="btn-card"><div class="btn-num">10</div><div class="btn-info"><div class="btn-name">Cancel</div><div class="btn-desc">กลับสู่หน้าก่อนหน้า</div></div></div>
+      <div class="btn-card"><div class="btn-num">11</div><div class="btn-info"><div class="btn-name">จอ LCD</div><div class="btn-desc">แบ็คไลท์ติด ~30 วินาทีหลังกดปุ่ม</div></div></div>
+    </div>
+
+    <h3>ไอคอนบนหน้าจอหลัก</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>ไอคอน / ข้อมูล</th><th>ความหมาย</th></tr></thead>
+        <tbody>
+          <tr><td>โหมดการทำงาน</td><td>Cool / Heat / Vent / Fan / Dry / Auto</td></tr>
+          <tr><td>ความเร็วลม</td><td>Lv.1(L) ถึง Lv.5(H) หรือ Auto</td></tr>
+          <tr><td>ทิศทางลม</td><td>Position 0–4, Swing, Auto</td></tr>
+          <tr><td>อุณหภูมิตั้ง / Setback</td><td>Set to = เปิด / Setback = ปิด (ป้องกัน)</td></tr>
+          <tr><td>❄ Defrost / Hot start</td><td>กำลังละลายน้ำแข็ง หรือ ยังไม่พร้อมจ่ายลมร้อน</td></tr>
+          <tr><td>🔒 Key Lock</td><td>ล็อกปุ่มทั้งหมดอยู่</td></tr>
+          <tr><td>⏱ Timer</td><td>มีการตั้งเวลาทำงาน</td></tr>
+          <tr><td>🏢 Centralized Control</td><td>ถูกควบคุมจากส่วนกลาง</td></tr>
+          <tr><td>ข้อความแจ้งเตือน</td><td>"Error: Push Menu button" / "Warning: Push Menu button"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- S2: พื้นฐาน -->
+  <div class="section" id="s2">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">02</span> การใช้งานพื้นฐาน</h2>
+
+    <h3>การเปิด-ปิดเครื่อง</h3>
+    <div class="callout warn"><span class="callout-icon">⚠️</span><p>ควรเปิดไฟฟ้าไว้อย่างน้อย <strong>6 ชั่วโมง</strong> ก่อนเริ่มเดินเครื่อง เพื่อป้องกันความเสียหายจากคอมเพรสเซอร์เย็น</p></div>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div class="step-text">กดปุ่ม <strong>ON/OFF</strong> เพื่อเปิดเครื่อง — ไฟสถานะสีเขียวจะติด</div></li>
+      <li><div class="step-num">2</div><div class="step-text">กดปุ่ม <strong>Mode Selector</strong> เพื่อเลือกโหมด (Cool / Heat / Fan / Auto / Dry)</div></li>
+      <li><div class="step-num">3</div><div class="step-text">กดปุ่ม <strong>▲ ▼</strong> เพื่อปรับอุณหภูมิที่ต้องการ</div></li>
+      <li><div class="step-num">4</div><div class="step-text">กดปุ่ม <strong>ON/OFF</strong> อีกครั้งเพื่อปิด — พัดลมทำงานต่อ ~1 นาทีเพื่อระบายความร้อน</div></li>
+    </ul>
+    <div class="callout info"><span class="callout-icon">🔔</span><p>หลังปิดเครื่อง <strong>ห้ามตัดไฟทันที</strong> ควรรอ 5 นาทีเพื่อให้ปั๊มน้ำทิ้งทำงานเสร็จ</p></div>
+
+    <h3>การปรับความเร็วลมและทิศทาง</h3>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div class="step-text">กดปุ่มที่ 2 (ปุ่มปรับลม) เพื่อเข้าหน้าจอ</div></li>
+      <li><div class="step-num">2</div><div class="step-text">กด <strong>◄ ►</strong> สลับระหว่าง "ระดับลม" และ "ทิศทางลม"</div></li>
+      <li><div class="step-num">3</div><div class="step-text">ระดับลม: กด <strong>▲▼</strong> เลือก Lv.1(L) / Lv.2 / Lv.3(M) / Lv.4 / Lv.5(H) / Auto</div></li>
+      <li><div class="step-num">4</div><div class="step-text">ทิศทางลม: เลือก Position 0–4 / Swing / Auto</div></li>
+      <li><div class="step-num">5</div><div class="step-text">กด <strong>Menu/Enter</strong> เพื่อบันทึก</div></li>
+    </ul>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>ระดับ</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">Lv.1 (L)</span></td><td>ลมอ่อนที่สุด</td><td>ประหยัดไฟ / เงียบ</td></tr>
+        <tr><td><span class="code">Lv.2</span></td><td>ลมอ่อน</td><td>—</td></tr>
+        <tr><td><span class="code">Lv.3 (M)</span></td><td>ลมกลาง</td><td>ใช้ทั่วไป</td></tr>
+        <tr><td><span class="code">Lv.4</span></td><td>ลมแรง</td><td>—</td></tr>
+        <tr><td><span class="code">Lv.5 (H)</span></td><td>ลมแรงสูงสุด</td><td>ระบายความร้อนเร็ว</td></tr>
+        <tr><td><span class="code">Auto</span></td><td>ปรับอัตโนมัติ</td><td>เซ็ตที่ Lv.5(H) ตลอดในโหมด Auto</td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>การล็อกปุ่ม (Key Lock)</h3>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div class="step-text">กดค้าง <strong>Menu/Enter</strong> อย่างน้อย 4 วินาที (ขณะแบ็คไลท์ติด)</div></li>
+      <li><div class="step-num">2</div><div class="step-text">ไอคอน 🔒 จะปรากฏ — ทุกปุ่มถูกล็อก</div></li>
+      <li><div class="step-num">3</div><div class="step-text">กดค้าง <strong>Menu/Enter</strong> อีก 4 วินาที เพื่อปลดล็อก</div></li>
+    </ul>
+  </div>
+
+  <!-- S3: โหมด -->
+  <div class="section" id="s3">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">03</span> โหมดการทำงานต่างๆ</h2>
+    <div class="mode-grid">
+      <div class="mode-card"><span class="mode-emoji">❄️</span><div class="mode-name">Cool <span>(เย็น)</span></div><div class="mode-desc">ทำความเย็น — ใช้เมื่ออุณหภูมิห้องสูงกว่าเป้าหมาย</div><div class="mode-note">หากอุณหภูมิห้องต่ำมาก อาจเกิดน้ำแข็งเกาะคอยล์ เครื่องจะ Defrost อัตโนมัติ</div></div>
+      <div class="mode-card"><span class="mode-emoji">🌡️</span><div class="mode-name">Heat <span>(ร้อน)</span></div><div class="mode-desc">ทำความร้อน — ใช้เมื่ออากาศหนาว</div><div class="mode-note">ช่วงเริ่มต้น พัดลมจะหยุดรอ (Hot Start) ก่อน</div></div>
+      <div class="mode-card"><span class="mode-emoji">💧</span><div class="mode-name">Dry <span>(ลดความชื้น)</span></div><div class="mode-desc">ลดความชื้นโดยไม่ลดอุณหภูมิมาก</div><div class="mode-note">ไม่สามารถปรับอุณหภูมิได้ในโหมดนี้</div></div>
+      <div class="mode-card"><span class="mode-emoji">🌀</span><div class="mode-name">Fan <span>(พัดลม)</span></div><div class="mode-desc">เปิดพัดลมอย่างเดียว ไม่ทำความเย็น/ร้อน</div><div class="mode-note">ไม่สามารถตั้งอุณหภูมิได้</div></div>
+      <div class="mode-card"><span class="mode-emoji">🔄</span><div class="mode-name">Auto <span>(อัตโนมัติ)</span></div><div class="mode-desc">ระบบเลือกโหมดเองตามอุณหภูมิห้อง</div><div class="mode-note">เฉพาะระบบ Heat Recovery เท่านั้น</div></div>
+      <div class="mode-card"><span class="mode-emoji">🌬️</span><div class="mode-name">Vent <span>(ระบายอากาศ)</span></div><div class="mode-desc">เดิน Heat Reclaim Ventilator อย่างเดียว</div><div class="mode-note">ใช้เมื่อไม่ต้องทำความเย็น/ร้อน</div></div>
+    </div>
+
+    <h3>Setback — ป้องกันอุณหภูมิสุดขั้ว</h3>
+    <p>เมื่อปิดเครื่องอยู่ ฟังก์ชัน Setback จะสั่งเครื่องทำงานชั่วคราวหากอุณหภูมิถึงค่าจำกัด ป้องกันสินค้า/อุปกรณ์เสียหาย</p>
+    <div class="callout info"><span class="callout-icon">💡</span><p><strong>ตัวอย่าง:</strong> Cool Setback = 35°C → เมื่ออุณหภูมิสูงเกิน 35°C เครื่องจะเปิดทำความเย็นจนถึง 33°C แล้วหยุด</p></div>
+    <div class="callout warn"><span class="callout-icon">⚙️</span><p>Setback ถูก<strong>ปิดไว้โดยค่าเริ่มต้น</strong> — ต้องเปิดใช้ผ่านเมนู Energy Saving Options › Setback Condition</p></div>
+  </div>
+
+  <!-- S4: เมนูหลัก -->
+  <div class="section" id="s4">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">04</span> เมนูหลัก (Main Menu)</h2>
+    <p class="muted">กดปุ่ม Menu/Enter → กด ▲▼ เลือก → กด Menu/Enter ยืนยัน → กด Cancel ย้อนกลับ</p>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>รายการเมนู</th><th>หน้าที่</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Circulation Airflow</strong></td><td>เปิด/ปิดระบบหมุนเวียนอากาศอัตโนมัติ</td></tr>
+        <tr><td><strong>Individual Air Direction</strong></td><td>ตั้งทิศทางลมแยกรายใบปัด</td></tr>
+        <tr><td><strong>Quick Start</strong></td><td>เปิดระบาย/ทำความเย็น/ร้อนสูงสุด 30 นาที (เฉพาะ Split)</td></tr>
+        <tr><td><strong>Ventilation</strong></td><td>ตั้งอัตราและโหมดระบายอากาศ (Low/High, Auto/ERV/Bypass)</td></tr>
+        <tr><td><strong>Energy Saving Options</strong></td><td>ตั้งค่าประหยัดพลังงาน (Setpoint Range, Setback, Sensor, Auto Reset, Off Timer)</td></tr>
+        <tr><td><strong>Schedule</strong></td><td>ตั้งโปรแกรมเวลาทำงาน (สูงสุด 3 รูปแบบ)</td></tr>
+        <tr><td><strong>Filter Auto Clean</strong></td><td>ตั้งเวลาทำความสะอาดฟิลเตอร์อัตโนมัติ</td></tr>
+        <tr><td><strong>Maintenance Information</strong></td><td>ดูข้อมูลรุ่นและหมายเลขติดต่อช่าง</td></tr>
+        <tr><td><strong>Configuration</strong></td><td>ตั้งค่าระบบ: จอแสดงผล, Draft Prevention, Quiet Mode, Auto Airflow</td></tr>
+        <tr><td><strong>Current Settings</strong></td><td>ดูสถานะการตั้งค่าทั้งหมดปัจจุบัน</td></tr>
+        <tr><td><strong>Clock & Calendar</strong></td><td>ตั้งวันที่ เวลา 12H/24H และ DST</td></tr>
+        <tr><td><strong>Language</strong></td><td>เลือกภาษา: EN / DE / FR / IT / ES / PT / NL</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- S5: Energy Saving -->
+  <div class="section" id="s5">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">05</span> การตั้งค่าประหยัดพลังงาน</h2>
+
+    <h3>Setpoint Range — จำกัดช่วงอุณหภูมิ</h3>
+    <p>ป้องกันผู้ใช้ตั้งอุณหภูมิต่ำ/สูงเกินไป เช่น Cool: 24–30°C, Heat: 18–26°C</p>
+
+    <h3>Sensing Sensor (Low) — ปรับอุณหภูมิเมื่อไม่มีคน</h3>
+    <p>เมื่อเซ็นเซอร์ตรวจไม่พบคน ระบบจะค่อยๆ เลื่อนอุณหภูมิประหยัดพลังงาน</p>
+    <div class="callout info"><span class="callout-icon">💡</span><p>ตัวอย่าง: Adjust Cool SP = 1°C, Time = 30 min → อุณหภูมิเพิ่ม 1°C ทุก 30 นาที จนถึงค่า Limit</p></div>
+
+    <h3>Sensing Sensor (Stop) — ปิดเครื่องเมื่อไม่มีคน</h3>
+    <p>หากไม่มีคนนานตามเวลาที่กำหนด ระบบจะปิดเครื่องอัตโนมัติ</p>
+
+    <h3>Setpoint Auto Reset</h3>
+    <p>หากมีการเปลี่ยนอุณหภูมิชั่วคราว ระบบจะรีเซ็ตกลับค่าเดิมหลังหมดเวลาที่ตั้ง</p>
+
+    <h3>Off Timer — ปิดเครื่องอัตโนมัติ</h3>
+    <p>ตั้งเวลาปิดเครื่องหลังเปิด ตั้งได้ 30–180 นาที (ทีละ 10 นาที)</p>
+  </div>
+
+  <!-- S6: Schedule -->
+  <div class="section" id="s6">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">06</span> การตั้งโปรแกรมเวลา (Schedule)</h2>
+    <div class="callout warn"><span class="callout-icon">⚠️</span><p>ต้องตั้งนาฬิกาก่อนใช้ Schedule และ<strong>ไม่สามารถใช้</strong>เมื่อมีระบบ Centralized Control</p></div>
+
+    <h3>ขั้นตอนตั้ง Schedule</h3>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div class="step-text">กด Menu/Enter → เลือก Schedule → กด Menu/Enter</div></li>
+      <li><div class="step-num">2</div><div class="step-text">ตั้งนาฬิกาหากยังไม่ตั้ง (วัน/เดือน/ปี/เวลา)</div></li>
+      <li><div class="step-num">3</div><div class="step-text">เลือก Select Schedule → เลือกสูตร 1, 2 หรือ 3</div></li>
+      <li><div class="step-num">4</div><div class="step-text">เลือก Settings → เลือกวันที่ต้องการตั้ง</div></li>
+      <li><div class="step-num">5</div><div class="step-text">ตั้งเวลา, สถานะ (ON/OFF/--), อุณหภูมิ Cool และ Heat (สูงสุด 5 ช่วงต่อวัน)</div></li>
+      <li><div class="step-num">6</div><div class="step-text">ตั้ง Holidays ตามต้องการ</div></li>
+      <li><div class="step-num">7</div><div class="step-text">เลือก Enable/Disable → Enable เพื่อเปิดใช้งาน</div></li>
+    </ul>
+
+    <div class="tbl-wrap">
+      <table><thead><tr><th>สถานะ Act</th><th>ความหมาย</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">ON</span></td><td>เปิดเครื่องในเวลานี้ พร้อมอุณหภูมิที่กำหนด</td></tr>
+        <tr><td><span class="code">OFF</span></td><td>ปิดเครื่องในเวลานี้ (สามารถตั้ง Setback ได้)</td></tr>
+        <tr><td><span class="code">--</span></td><td>ไม่เปลี่ยนแปลงสถานะ ใช้ค่าล่าสุด</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- S7: Service Settings -->
+  <div class="section" id="s7">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">07</span> วิธีเข้าและใช้งาน Service Settings (ภาคปฏิบัติ)</h2>
+    <div class="callout warn"><span class="callout-icon">⏱</span><p>หากไม่กดปุ่มใดๆ ภายใน <strong>5 นาที</strong> หน้าจอจะกลับสู่หน้าจอปกติ — ต้องเริ่มใหม่</p></div>
+
+    <h3>7.1 วิธีเข้าเมนู Service Settings</h3>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div class="step-text">กดปุ่มใดก็ได้บนรีโมทให้หน้าจอสว่าง (Backlight ติด)</div></li>
+      <li><div class="step-num">2</div><div class="step-text">กดค้าง <strong>ปุ่ม Cancel (ปุ่มล่างขวา)</strong> นาน 4 วินาที</div></li>
+      <li><div class="step-num">3</div><div class="step-text">หน้าจอจะเปลี่ยนเข้าสู่เมนู <strong>"Service Settings"</strong> โดยอัตโนมัติ</div></li>
+      <li><div class="step-num">4</div><div class="step-text">กดปุ่ม <strong>▲▼</strong> เพื่อเลือกเมนู เช่น "Field Settings" หรือ "Indoor Unit Status"</div></li>
+      <li><div class="step-num">5</div><div class="step-text">กดปุ่ม <strong>Menu/Enter</strong> เพื่อเข้าสู่เมนูนั้น</div></li>
+    </ul>
+    <div class="callout info"><span class="callout-icon">🔑</span><p>ปุ่ม Cancel คือปุ่มล่างขวา (ไม่ใช่ ON/OFF) — ต้องกดค้างจนครบ 4 วินาที</p></div>
+
+    <h3>7.2 วิธีเปลี่ยนค่า Field Settings ทีละขั้นตอน</h3>
+    <p>หน้าจอจะแสดงตัวเลข 3 ชุด:</p>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>ชุดตัวเลข</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mode No.</strong></td><td>หมวดการตั้งค่า</td><td>10, 11, 12, 1b, 1c, 1e …</td></tr>
+        <tr><td><strong>First Code No.</strong></td><td>รหัสแรก (ฟังก์ชัน)</td><td>2, 5, 6, 8 …</td></tr>
+        <tr><td><strong>Second Code No.</strong></td><td>ตัวเลือก (ค่าที่ต้องการ)</td><td>01, 02, 03 …</td></tr>
+      </tbody></table>
+    </div>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div class="step-text">กด <strong>▲▼</strong> เปลี่ยน <strong>Mode No.</strong></div></li>
+      <li><div class="step-num">2</div><div class="step-text">กด <strong>►</strong> ไปยัง <strong>First Code No.</strong></div></li>
+      <li><div class="step-num">3</div><div class="step-text">กด <strong>▲▼</strong> เปลี่ยน <strong>First Code No.</strong></div></li>
+      <li><div class="step-num">4</div><div class="step-text">กด <strong>►</strong> ไปยัง <strong>Second Code No.</strong></div></li>
+      <li><div class="step-num">5</div><div class="step-text">กด <strong>▲▼</strong> เลือกค่าที่ต้องการ</div></li>
+      <li><div class="step-num">6</div><div class="step-text">กด <strong>Menu/Enter</strong> 1 ครั้ง เพื่อยืนยัน — ตัวเลขจะกระพริบ</div></li>
+      <li><div class="step-num">7</div><div class="step-text">กด <strong>Cancel</strong> เพื่อออกจากเมนู</div></li>
+    </ul>
+    <div class="callout success"><span class="callout-icon">💡</span><p>ถ้าต้องการตั้งค่าหลายรายการต่อเนื่อง กด <strong>◄</strong> กลับไป Mode No. แล้วเปลี่ยนค่าใหม่ โดยไม่ต้องออกจากเมนู</p></div>
+
+    <h3>7.3 การตั้งค่าเซนเซอร์วัดอุณหภูมิ (Mode 10-2)</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>Second Code No.</th><th>การทำงาน</th><th>เหมาะกับ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">01</span> <span class="default-badge">⭐ Default</span></td><td>ใช้เซนเซอร์แอร์หลัก + รีโมทสำรอง</td><td>การติดตั้งทั่วไป</td></tr>
+        <tr><td><span class="code">02</span></td><td>ใช้เฉพาะเซนเซอร์แอร์ (Return Air)</td><td>ต้องการความแม่นยำจากตัวเครื่อง</td></tr>
+        <tr><td><span class="code">03</span></td><td>ใช้เฉพาะเซนเซอร์รีโมท</td><td>รีโมทอยู่ในตำแหน่งที่ดีกว่า</td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>7.4 เลือกค่าอุณหภูมิที่ส่งไป BMS (Mode 10-5)</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>Second Code No.</th><th>ค่าที่ส่งไป BMS</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">01</span> <span class="default-badge">⭐ Default</span></td><td>ส่งค่าจากเซนเซอร์ Return Air</td></tr>
+        <tr><td><span class="code">02</span></td><td>ส่งค่าจากเซนเซอร์ที่ตั้งไว้ใน Mode 10-2</td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>7.5 การดูค่าอุณหภูมิเซนเซอร์ (Indoor Unit Status)</h3>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div class="step-text">กดปุ่มใดก็ได้ให้สว่าง → กดค้าง Cancel 4 วินาที → เข้า Service Settings</div></li>
+      <li><div class="step-num">2</div><div class="step-text">กด ▲▼ เลื่อนไปหน้า 2/3 → เลือก <strong>"Indoor Unit Status"</strong></div></li>
+      <li><div class="step-num">3</div><div class="step-text">กด Menu/Enter → หน้าจอแสดงค่าอุณหภูมิ Th1–Th6</div></li>
+    </ul>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Thermistor</th><th>ตำแหน่ง</th><th>ใช้ตรวจสอบ</th></tr></thead>
+        <tbody class="th-row">
+          <tr><td>Th1</td><td>Return Air</td><td>อุณหภูมิอากาศขาเข้า — ใช้ควบคุมหลัก</td></tr>
+          <tr><td>Th2</td><td>Liquid Pipe</td><td>ท่อน้ำยาไปคอยล์เย็น</td></tr>
+          <tr><td>Th3</td><td>Gas Pipe</td><td>ท่อน้ำยาไปคอยล์ร้อน</td></tr>
+          <tr><td>Th4</td><td>Discharge Air</td><td>อุณหภูมิอากาศขาออก — ตรวจสอบประสิทธิภาพ</td></tr>
+          <tr><td>Th5</td><td>Remote Controller</td><td>อุณหภูมิที่ตัวรีโมท</td></tr>
+          <tr><td>Th6</td><td>Optional Sensor</td><td>เซนเซอร์เสริม (ถ้ามี)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout success"><span class="callout-icon">🔧</span><p>เคล็ดลับ: เปรียบเทียบ <strong>Th1 vs Th4</strong> — ควรต่างกัน <strong>10–14°C</strong> ในโหมดเย็น ถ้าต่างน้อยกว่านี้ อาจมีน้ำยารั่วหรือฟิลเตอร์อุดตัน</p></div>
+
+    <h3>7.6 การปรับ Offset อุณหภูมิเซนเซอร์ (Mode 1c-10)</h3>
+    <p>ใช้เมื่อเซนเซอร์แสดงค่าผิดจากความจริง — ปรับได้ -3°C ถึง +3°C (เฉพาะ Return Air)</p>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>Code No.</th><th>Offset</th><th>Code No.</th><th>Offset</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">01</span></td><td>-3.0 °C</td><td><span class="code">08</span></td><td>+0.5 °C</td></tr>
+        <tr><td><span class="code">02</span></td><td>-2.5 °C</td><td><span class="code">09</span></td><td>+1.0 °C</td></tr>
+        <tr><td><span class="code">03</span></td><td>-2.0 °C</td><td><span class="code">10</span></td><td>+1.5 °C</td></tr>
+        <tr><td><span class="code">04</span></td><td>-1.5 °C</td><td><span class="code">11</span></td><td>+2.0 °C</td></tr>
+        <tr><td><span class="code">05</span></td><td>-1.0 °C</td><td><span class="code">12</span></td><td>+2.5 °C</td></tr>
+        <tr><td><span class="code">06</span></td><td>-0.5 °C</td><td><span class="code">13</span></td><td>+3.0 °C</td></tr>
+        <tr><td><span class="code">07</span> <span class="default-badge">⭐</span></td><td>0.0 °C</td><td></td><td></td></tr>
+      </tbody></table>
+    </div>
+    <div class="callout warn"><span class="callout-icon">⚠️</span><p>วัดอุณหภูมิจริงด้วยเทอร์โมมิเตอร์อ้างอิงก่อนปรับ และตรวจสอบซ้ำหลังปรับ 15 นาที</p></div>
+  </div>
+
+  <!-- S8: Field Settings -->
+  <div class="section" id="s8">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">08</span> Field Settings ชุด 10–14 (Indoor Unit)</h2>
+    <div class="callout danger"><span class="callout-icon">🔧</span><p>Field Settings เป็นการตั้งค่าระดับช่าง — ผู้ใช้ทั่วไปไม่ควรแตะ การตั้งค่าผิดอาจทำให้ระบบผิดปกติ</p></div>
+
+    <h3>โหมด 10 — เทอร์มิสเตอร์ (Thermistor)</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>รหัส</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">10-2-01</span></td><td>Return Air หลัก + รีโมทสำรอง</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">10-2-02</span></td><td>ใช้เฉพาะ Return Air</td><td>—</td></tr>
+        <tr><td><span class="code">10-2-03</span></td><td>ใช้เฉพาะเซนเซอร์รีโมท</td><td>รีโมทอยู่ตำแหน่งดีกว่า</td></tr>
+        <tr><td><span class="code">10-5-01</span></td><td>ส่ง Return Air ไป Multizone</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">10-5-02</span></td><td>ส่งค่าตาม 10-2</td><td>—</td></tr>
+        <tr><td><span class="code">10-6-01</span></td><td>ไม่ใช้เซนเซอร์รีโมทในกลุ่ม</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">10-6-02</span></td><td>ใช้เซนเซอร์รีโมทในกลุ่ม</td><td>—</td></tr>
+        <tr><td><span class="code">10-8-01</span></td><td>ชดเชย Return Air +2°C ในโหมดร้อน</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">10-8-02</span></td><td>ไม่ชดเชยอุณหภูมิ</td><td>เมื่อใช้ Remote/RC Sensor</td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>โหมด 11 — พัดลมและเซ็นเซอร์</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>รหัส</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">11-3-01</span></td><td>ความเร็วพัดลมโหมดร้อน: มาตรฐาน</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">11-3-02</span></td><td>ความเร็วพัดลมโหมดร้อน: เพิ่มเล็กน้อย</td><td>—</td></tr>
+        <tr><td><span class="code">11-3-03</span></td><td>ความเร็วพัดลมโหมดร้อน: เพิ่มมาก</td><td>—</td></tr>
+        <tr><td><span class="code">11-6-01</span></td><td>เซ็นเซอร์ Presence ความไว: สูง (10%+)</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">11-6-02</span></td><td>เซ็นเซอร์ Presence ความไว: ต่ำ (30%+)</td><td>—</td></tr>
+        <tr><td><span class="code">11-6-03</span></td><td>เซ็นเซอร์ Presence ความไว: มาตรฐาน (20%+)</td><td>—</td></tr>
+        <tr><td><span class="code">11-6-04</span></td><td>ปิดเซ็นเซอร์ Presence</td><td>เมนู Draft Prevention จะหายไป</td></tr>
+        <tr><td><span class="code">11-8-01</span></td><td>ปิด Floor Sensor</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">11-8-02</span></td><td>Return Air มีความสำคัญกว่า Floor</td><td>—</td></tr>
+        <tr><td><span class="code">11-8-03</span></td><td>ถ่วงน้ำหนัก Return Air + Floor</td><td>—</td></tr>
+        <tr><td><span class="code">11-8-04</span></td><td>Floor Sensor มีความสำคัญกว่า</td><td>—</td></tr>
+        <tr><td><span class="code">11-9-01/02/03/04</span></td><td>Floor Sensor Offset: -4/-2/0/+2°C</td><td><span class="default-badge">03 = Default</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>โหมด 12 — I/O และ Thermo</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>รหัส</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">12-0-01</span></td><td>X1-X2: สถานะ Thermo On/Off</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">12-0-03</span></td><td>X1-X2: สถานะ Operation On/Off</td><td>—</td></tr>
+        <tr><td><span class="code">12-0-04</span></td><td>X1-X2: สถานะ Alarm</td><td>—</td></tr>
+        <tr><td><span class="code">12-1-01</span></td><td>T1-T2: Forced Off + แสดง Central icon</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">12-1-02</span></td><td>T1-T2: On/Off Contact</td><td>—</td></tr>
+        <tr><td><span class="code">12-1-03</span></td><td>T1-T2: External Protection (เปิด = Error A0)</td><td>—</td></tr>
+        <tr><td><span class="code">12-2-01</span></td><td>Deadband: 2°F (1°C)</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">12-2-02</span></td><td>Deadband: 1°F (0.5°C)</td><td>ลดการสั่น On/Off บ่อย</td></tr>
+        <tr><td><span class="code">12-3-01/02/03</span></td><td>พัดลม Thermo-Off โหมดร้อน: LL / ผู้ใช้ตั้ง / ปิด</td><td><span class="default-badge">01 = Default</span></td></tr>
+        <tr><td><span class="code">12-6-01/02/03</span></td><td>พัดลม Thermo-Off โหมดเย็น: LL / ผู้ใช้ตั้ง / ปิด</td><td><span class="default-badge">01 = Default</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>โหมด 13 และ 14</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>รหัส</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">13-2-01</span></td><td>ใบปัดแกว่ง: ทั้ง 4 ใบพร้อมกัน</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">13-2-03</span></td><td>ใบปัดแกว่ง: 2 ใบตรงข้ามกัน</td><td>—</td></tr>
+        <tr><td><span class="code">14-2-01/02/03</span></td><td>เตือนทำความสะอาดฟิลเตอร์: 1,250 / 2,500 / 5,000 ชม.</td><td><span class="default-badge">01 = Default</span></td></tr>
+        <tr><td><span class="code">14-8-01</span></td><td>Auto Clean: เปิดอัตโนมัติ</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">14-8-02</span></td><td>Auto Clean: ปิด</td><td>—</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- S9: Field Settings รีโมท -->
+  <div class="section" id="s9">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">09</span> Field Settings ของตัวรีโมท BRC1E73</h2>
+
+    <h3>โหมด 1b — การแสดงผลหน้าจอ</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>รหัส</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">1b-7-01</span></td><td>แสดงไอคอน STANDBY ขณะ Defrost/Hot Start</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1b-7-02</span></td><td>ไม่แสดงไอคอน STANDBY</td><td>—</td></tr>
+        <tr><td><span class="code">1b-11-01</span></td><td>แสดงวัน/นาฬิกา</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1b-11-02</span></td><td>ไม่แสดงวัน/นาฬิกา</td><td>—</td></tr>
+        <tr><td><span class="code">1b-12-01</span></td><td>แสดง Setpoint ขณะเครื่องปิด</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1b-13-01</span></td><td>แสดงโหมดขณะเครื่องปิด</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1b-13-02</span></td><td>แสดง "OFF" แทนโหมด</td><td>—</td></tr>
+        <tr><td><span class="code">1b-14-01</span></td><td>ปุ่มลม: Fan Speed</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1b-14-02/03</span></td><td>ปุ่มลม: Fan ON/Auto (LL หรือ ปิด เมื่อ Thermo-Off)</td><td>เฉพาะ SkyAir/FXAQ_P</td></tr>
+        <tr><td><span class="code">1b-15-01</span></td><td>แสดงไอคอนพัดลม</td><td><span class="default-badge">⭐ Default</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>โหมด 1c — เทอร์มิสเตอร์และ Offset</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>รหัส</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">1c-1-01</span></td><td>ใช้ Return Air — แสดงอุณหภูมิ Return Air บนรีโมท</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1c-1-02</span></td><td>ใช้ RC Thermistor — แสดงอุณหภูมิตัวรีโมท</td><td>—</td></tr>
+        <tr><td><span class="code">1c-10-07</span></td><td>Sensor Offset: 0.0°F (ไม่ปรับ)</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1c-10-01…13</span></td><td>Offset ตั้งแต่ -5.4°F (-3°C) ถึง +5.4°F (+3°C)</td><td>ดูตารางหัวข้อ 7.6</td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>โหมด 1e — Auto-Changeover และ Setback</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>รหัส</th><th>ความหมาย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code">1e-2-01</span></td><td>Setback: ปิด (N/A)</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1e-2-02/03/04</span></td><td>Setback: ร้อนเท่านั้น / เย็นเท่านั้น / ทั้งคู่</td><td>—</td></tr>
+        <tr><td><span class="code">1e-9-01</span></td><td>ไม่แสดงไอคอน CENTRAL CONTROL</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1e-9-02</span></td><td>แสดงไอคอน CENTRAL CONTROL</td><td>—</td></tr>
+        <tr><td><span class="code">1e-10-01</span></td><td>ปุ่มถูกจำกัด: Key Lock กระพริบ 5 วิ</td><td><span class="default-badge">⭐ Default</span></td></tr>
+        <tr><td><span class="code">1e-10-02</span></td><td>ปุ่มถูกจำกัด: แสดงข้อความแจ้งเตือน</td><td>—</td></tr>
+        <tr><td><span class="code">1e-11-01/02/03/04</span></td><td>Auto Changeover Guard Timer: 15/30/60/90 นาที</td><td><span class="default-badge">01 = Default</span></td></tr>
+        <tr><td><span class="code">1e-12-01/02/03/04</span></td><td>Auto Changeover Point: 0.5/1.0/1.5/2.0 °C</td><td><span class="default-badge">01 = Default</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- S10: Factory Default -->
+  <div class="section" id="s10">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">10</span> ค่า Factory Default — BRC1E73</h2>
+    <div class="callout info"><span class="callout-icon">📌</span><p>ใช้ตารางนี้เพื่อรีเซ็ตค่ากลับเป็นค่าจากโรงงาน กรณีตั้งค่าผิดพลาด</p></div>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>First Code No.</th><th>Mode 1b</th><th>Mode 1c</th><th>Mode 1e</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>02</td><td>02</td><td>—</td></tr>
+        <tr><td>1</td><td>02</td><td>02</td><td>02</td></tr>
+        <tr><td>2</td><td>—</td><td>02</td><td>01</td></tr>
+        <tr><td>3</td><td>—</td><td>01</td><td>02</td></tr>
+        <tr><td>4</td><td>04</td><td>02</td><td>01</td></tr>
+        <tr><td>5</td><td>01</td><td>01</td><td>02</td></tr>
+        <tr><td>6</td><td>01</td><td>01</td><td>02</td></tr>
+        <tr><td>7</td><td>01</td><td>02</td><td>02</td></tr>
+        <tr><td>8</td><td>05</td><td>01</td><td>02</td></tr>
+        <tr><td>9</td><td>01</td><td>01</td><td>02</td></tr>
+        <tr><td>10</td><td>—</td><td>07</td><td>02</td></tr>
+        <tr><td>11</td><td>01</td><td>07</td><td>03</td></tr>
+        <tr><td>12</td><td>01</td><td>—</td><td>01</td></tr>
+        <tr><td>13</td><td>01</td><td>—</td><td>01</td></tr>
+        <tr><td>14</td><td>01</td><td>—</td><td>01</td></tr>
+        <tr><td>15</td><td>01</td><td>—</td><td>—</td></tr>
+      </tbody></table>
+    </div>
+    <div class="callout danger"><span class="callout-icon">⛔</span><p>ห้ามเปลี่ยนค่าที่ถูกทำเครื่องหมายสีเทาในเอกสารต้นฉบับ — เป็นค่าสำหรับระบบภายในเท่านั้น</p></div>
+  </div>
+
+  <!-- S11: แก้ปัญหา -->
+  <div class="section" id="s11">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">11</span> การแก้ปัญหาเบื้องต้น</h2>
+
+    <h3>การอ่านรหัส Error</h3>
+    <ul class="steps">
+      <li><div class="step-num">1</div><div class="step-text">หน้าจอแสดง <strong>"Error: Push Menu button"</strong> + ไฟสถานะกระพริบ</div></li>
+      <li><div class="step-num">2</div><div class="step-text">กด <strong>Menu/Enter</strong> → ดูรหัส Error, รุ่นเครื่อง, หมายเลขติดต่อ</div></li>
+      <li><div class="step-num">3</div><div class="step-text">แจ้งรหัส Error และรุ่นเครื่องให้ช่างเทคนิค</div></li>
+      <li><div class="step-num">4</div><div class="step-text">ลบประวัติ Error: กดค้าง <strong>ON/OFF</strong> 4 วินาที ในหน้า Maintenance Information</div></li>
+    </ul>
+
+    <h3>ปัญหาที่พบบ่อยและวิธีแก้</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>อาการ</th><th>สาเหตุ</th><th>วิธีแก้ไข</th></tr></thead>
+      <tbody>
+        <tr><td>ไฟสถานะกระพริบ</td><td>มี Error ในระบบ</td><td>กด Menu → ดูรหัส Error → แจ้งช่าง</td></tr>
+        <tr><td>"Warning: Push Menu button"</td><td>มีคำเตือน (ไม่ร้ายแรง)</td><td>กด Menu → อ่านข้อความ</td></tr>
+        <tr><td>"This function not available"</td><td>Indoor Unit ไม่รองรับ</td><td>ปกติ ไม่ต้องทำอะไร</td></tr>
+        <tr><td>ปุ่มไม่ตอบสนอง</td><td>Key Lock หรือ Centralized Control</td><td>ตรวจสอบไอคอน 🔒 — กดค้าง Menu/Enter 4 วิ</td></tr>
+        <tr><td>"Time to clean element"</td><td>ถึงรอบทำความสะอาด</td><td>ทำความสะอาดฟิลเตอร์ → Menu → Reset Filter</td></tr>
+        <tr><td>พัดลมทำงานหลังปิด</td><td>ระบายความร้อน (โหมดร้อน)</td><td>ปกติ จะหยุดเองใน ~1 นาที</td></tr>
+        <tr><td>จอดับขณะทำงาน</td><td>Auto Display Off ทำงาน</td><td>กดปุ่มใดก็ได้ (ไม่ใช่ ON/OFF)</td></tr>
+        <tr><td>ไอคอน "Changeover Under Control"</td><td>รีโมทไม่มีสิทธิ์เลือกโหมด</td><td>ใช้รีโมทหลักที่มีสิทธิ์เปลี่ยนโหมด</td></tr>
+        <tr><td>Schedule ไม่ทำงาน</td><td>นาฬิกายังไม่ตั้ง / Disable</td><td>ตั้งนาฬิกา → ตรวจสอบ Enable/Disable</td></tr>
+        <tr><td>Setback ไม่ทำงาน</td><td>มี Centralized Control / Disable</td><td>Setback ใช้ไม่ได้เมื่อมี Centralized Control</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- S12: Quick Ref -->
+  <div class="section" id="s12">
+    <div class="section-anchor"></div>
+    <h2><span class="h2-num">12</span> Quick Reference สำหรับช่าง</h2>
+
+    <h3>Field Settings ที่ใช้บ่อยที่สุด</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>สถานการณ์</th><th>รหัส</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td>ใช้เซนเซอร์รีโมทอย่างเดียว</td><td><span class="code">10-2-03</span></td><td>เมื่อรีโมทอยู่ตำแหน่งที่ดีกว่าคอยล์</td></tr>
+        <tr><td>แสดงอุณหภูมิรีโมทบนหน้าจอ</td><td><span class="code">1c-1-02</span></td><td>—</td></tr>
+        <tr><td>ปรับ Offset +1°C</td><td><span class="code">1c-10-09</span></td><td>ถ้าอุณหภูมิแสดงต่ำไป 1°C</td></tr>
+        <tr><td>ปิดพัดลมเมื่อ Thermo-Off (เย็น)</td><td><span class="code">12-6-03</span></td><td>ประหยัดพลังงาน เงียบขึ้น</td></tr>
+        <tr><td>เปิด Setback ทั้งร้อน-เย็น</td><td><span class="code">1e-2-04</span></td><td>ป้องกันอุณหภูมิสุดขั้ว</td></tr>
+        <tr><td>แสดงข้อความเมื่อปุ่มถูกจำกัด</td><td><span class="code">1e-10-02</span></td><td>ผู้ใช้จะเข้าใจว่าถูกล็อกจากส่วนกลาง</td></tr>
+        <tr><td>Setback เฉพาะโหมดเย็น</td><td><span class="code">1e-2-03</span></td><td>เหมาะสำหรับโกดัง/ห้องเก็บของ</td></tr>
+        <tr><td>Guard Timer 30 นาที</td><td><span class="code">1e-11-02</span></td><td>ป้องกันการสลับโหมดบ่อย</td></tr>
+      </tbody></table>
+    </div>
+
+    <h3>แนะนำ Sensor สำหรับ FXFQ_TVJU / FXUQ_PVJU</h3>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>สถานการณ์</th><th>รหัสที่ต้องตั้ง</th></tr></thead>
+      <tbody>
+        <tr><td>ใช้ NAV Sensor</td><td><span class="code">10-2-03</span> <span class="code">11-8-01</span> <span class="code">10-5-02</span> <span class="code">10-8-02</span> <span class="code">1c-1-02</span></td></tr>
+        <tr><td>ใช้ Return Air Sensor</td><td><span class="code">10-2-02</span> <span class="code">11-8-01</span> <span class="code">10-5-01</span> <span class="code">10-8-01</span> <span class="code">1c-1-01</span></td></tr>
+        <tr><td>Return Air หลัก + NAV สำรอง</td><td><span class="code">10-2-01</span> <span class="code">11-8-01</span> <span class="code">10-5-01</span> <span class="code">10-8-01</span> <span class="code">1c-1-01</span></td></tr>
+        <tr><td>ถ่วงน้ำหนัก Return Air + Floor</td><td><span class="code">11-8-02/03/04</span> <span class="code">10-5-02</span> <span class="code">10-8-01</span> <span class="code">1c-1-01</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div style="margin-top:40px; padding: 20px; background:var(--bg2); border:1px solid var(--border); border-radius:10px; text-align:center;">
+      <div style="color:var(--text-muted); font-size:12px; font-family:'IBM Plex Mono',monospace;">
+        คู่มือแอร์ Daikin BRC1E63 / BRC1E73 · ภาษาไทย · v2.0<br>
+        อ้างอิง: BRC1E63 Operation Manual & Daikin NA Field Settings Guide (BRC1E73)<br>
+        Control Engineering, Daikin North America LLC
+      </div>
+    </div>
+  </div>
+
+  <div id="no-results">
+    <div style="font-size:48px;margin-bottom:12px">🔍</div>
+    <p>ไม่พบคำที่ค้นหา</p>
+    <p class="muted">ลองใช้คำอื่น หรือค้นหาด้วยภาษาอังกฤษ</p>
+  </div>
+
+</main>
+</div>
+
+<!-- Back to top -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── Active nav on scroll ──────────────────────────────────────────────────────
+const sections = document.querySelectorAll('.section');
+const navLinks  = document.querySelectorAll('nav a');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const id = e.target.id;
+      const active = document.querySelector(`nav a[href="#${id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-56px 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// ── Back to top ───────────────────────────────────────────────────────────────
+const btt = document.getElementById('btt');
+window.addEventListener('scroll', () => {
+  btt.classList.toggle('show', window.scrollY > 300);
+});
+
+// ── Mobile nav ────────────────────────────────────────────────────────────────
+function toggleNav() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+// close nav on link click (mobile)
+navLinks.forEach(a => a.addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}));
+
+// ── Search ────────────────────────────────────────────────────────────────────
+const mainContent = document.getElementById('main-content');
+const noResults   = document.getElementById('no-results');
+let originalHTML  = mainContent.innerHTML;
+let searchTimer;
+
+document.getElementById('search').addEventListener('input', function() {
+  clearTimeout(searchTimer);
+  const q = this.value.trim();
+
+  if (!q) {
+    mainContent.innerHTML = originalHTML;
+    noResults.style.display = 'none';
+    reobserve();
+    return;
+  }
+
+  searchTimer = setTimeout(() => {
+    // restore first
+    mainContent.innerHTML = originalHTML;
+    const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi');
+    let found = 0;
+
+    // walk text nodes
+    function walk(node) {
+      if (node.nodeType === 3) {
+        if (regex.test(node.nodeValue)) {
+          found++;
+          const span = document.createElement('span');
+          span.innerHTML = node.nodeValue.replace(regex, m => `<mark>${m}</mark>`);
+          node.parentNode.replaceChild(span, node);
+        }
+        regex.lastIndex = 0;
+      } else if (node.nodeType === 1 && !['SCRIPT','STYLE','INPUT'].includes(node.tagName)) {
+        Array.from(node.childNodes).forEach(walk);
+      }
+    }
+
+    walk(mainContent);
+    noResults.style.display = found === 0 ? 'block' : 'none';
+
+    // scroll to first mark
+    const first = mainContent.querySelector('mark');
+    if (first) first.scrollIntoView({ behavior:'smooth', block:'center' });
+  }, 300);
+});
+
+function reobserve() {
+  sections.forEach(s => observer.unobserve(s));
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+}
+</script>
+</body>
+</html>
